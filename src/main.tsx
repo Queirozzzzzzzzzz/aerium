@@ -12,6 +12,7 @@ import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/shell.css";
 import "./styles/overlays.css";
+import "./styles/aero/index.css";
 
 /** Saves pending edits when the window loses focus or closes. */
 function saveOnExit() {

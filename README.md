@@ -12,6 +12,7 @@ Built with Tauri, React and TypeScript.
 - **Links:** `[[wikilinks]]` with suggestions, headings and aliases; backlinks, unlinked mentions, outgoing links; links update when files are renamed.
 - **Organising:** global search, tags, properties (YAML frontmatter), bookmarks, daily notes, templates.
 - **Views:** tabs and split panes, global and local graph, and a canvas in the open JSON Canvas format.
+- **Appearance:** a Windows 7 Aero style, on by default, with glass, colourful icons and nature scenery. Turn it off in Settings → Appearance for the plainer look.
 - **Comfort:** light and dark themes, accent colour, text size, command palette and rebindable shortcuts.
 
 Autosave is always on. Changes made by other programs are picked up automatically, and Aerium asks before an external change and your unsaved edit would collide.

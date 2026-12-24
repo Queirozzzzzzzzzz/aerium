@@ -62,6 +62,7 @@ src/
 - **Documents:** all views of a file share one `Document` (`vault/documents.ts`), autosaved after 700 ms, keeping CRLF line endings.
 - **Commands:** `app/commands.ts` is the single registry for the palette, hotkeys and ribbon.
 - **Views:** a new view type needs an entry in `ViewType` (`workspace/layout.ts`) and `workspace/viewRegistry.ts`.
+- **Skin:** the Windows 7 Aero look is `styles/aero/`, applied by `data-skin="aero"` on the root (`settings.aero`). Scope every rule to it so the default look is unaffected, and check both themes. Icon colours key off lucide's class names (`aero/icons.css`); add new icons there.
 - **Settings:** global preferences live in `settings/settingsStore.ts`; per-vault ones in `vault/vaultData.ts`.
 
 ## Rules that must hold
@@ -74,6 +75,7 @@ src/
 
 ## Pitfalls
 
+- Chromium ignores scrollbar button pseudo-classes behind a `:root` prefix (`styles/aero/scrollbars.css`).
 - `dragDropEnabled: false` in `tauri.conf.json` is required for HTML5 drag and drop on Windows.
 - Custom DOMPurify URI rules strip SVG attributes and break KaTeX; keep the defaults.
 - `.cm-rendered.markdown-body` resets `white-space`, or CodeMirror's leaks into rendered widgets.

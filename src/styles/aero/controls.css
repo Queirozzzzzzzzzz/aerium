@@ -1,0 +1,100 @@
+/* Buttons, fields, lists, menus and dialogs. */
+:root[data-skin="aero"] {
+  .btn { min-height: 28px; border-radius: var(--radius-s); transition: box-shadow var(--ease), filter var(--ease); }
+  .btn:not(.btn-primary), .hotkey-recorder, .editor-host .cm-panels button {
+    border: 1px solid var(--button-line);
+    border-radius: var(--radius-s);
+    background: var(--button);
+    box-shadow: inset 0 0 0 1px var(--glass-edge);
+  }
+  .btn:hover:not(:disabled) { border-color: hsl(var(--hue) 70% 42%); transform: none; }
+  .btn:not(.btn-primary):hover:not(:disabled), .hotkey-recorder:hover {
+    background: var(--button-hover);
+    box-shadow: inset 0 0 0 1px var(--glass-edge), var(--glow);
+  }
+  .btn:not(.btn-primary):active:not(:disabled) { background: var(--button-down); box-shadow: inset 0 1px 4px rgba(0, 30, 60, 0.35); }
+  .btn-primary { border-color: hsl(var(--hue) 80% 28%); box-shadow: inset 0 0 0 1px rgba(150, 235, 255, 0.85); }
+  .btn-primary:hover:not(:disabled) { box-shadow: inset 0 0 0 1px rgba(200, 245, 255, 0.95), var(--glow); filter: brightness(1.12); }
+  .btn-primary:active:not(:disabled) { filter: brightness(0.88); }
+
+  .icon-btn { transition: box-shadow var(--ease), border-color var(--ease); }
+  .icon-btn:hover:not(:disabled) { border-color: var(--hover-line); background: var(--gloss), var(--hover); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+  .icon-btn:active:not(:disabled), .icon-btn.active:not(:disabled) { border-color: var(--select-line); background: var(--gloss), var(--select); box-shadow: inset 0 1px 3px rgba(0, 40, 80, 0.2); }
+
+  .input, .tree-rename { border-color: var(--button-line); border-top-color: var(--frame-line); border-radius: 2px; box-shadow: inset 0 1px 2px rgba(10, 40, 70, 0.14); }
+  .input { min-height: 28px; }
+  .input:hover { border-color: hsl(var(--hue) 70% 55%); }
+  .input:focus { border-color: var(--accent); box-shadow: var(--glow); }
+  select.input { background: var(--button); }
+  select.input option { background: var(--surface); }
+
+  /* The on/off switch becomes a classic check box. */
+  input.switch {
+    width: 15px;
+    height: 15px;
+    border: 1px solid var(--button-line);
+    border-radius: 1px;
+    background: linear-gradient(135deg, #cfd8e0, #fff 70%);
+    box-shadow: inset 0 0 0 2px #f4f6f8;
+    transition: box-shadow var(--ease);
+  }
+  input.switch:hover { box-shadow: inset 0 0 0 2px hsl(var(--hue) 85% 80%), var(--glow); }
+  input.switch::after {
+    top: 1px;
+    left: 4px;
+    width: 4px;
+    height: 8px;
+    border: solid #1d3f8f;
+    border-width: 0 2px 2px 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 0;
+    transform: rotate(45deg);
+  }
+  input.switch:checked::after { opacity: 1; transform: rotate(45deg); }
+
+  input[type="range"] { appearance: none; height: 19px; background: none; cursor: pointer; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 5px; border: 1px solid var(--button-line); border-radius: 2px; background: var(--surface-sunken); box-shadow: inset 0 1px 2px rgba(0, 30, 60, 0.25); }
+  input[type="range"]::-webkit-slider-thumb { appearance: none; width: 11px; height: 19px; margin-top: -8px; border: 1px solid var(--button-line); border-radius: 2px 2px 6px 6px; background: var(--button); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+  input[type="range"]:hover::-webkit-slider-thumb { background: var(--button-hover); box-shadow: var(--glow); }
+
+  /* Explorer-style hover and selection. */
+  .tree-row:hover, .list-item:hover, .vault-recent li:hover { border-radius: var(--radius-s); background: var(--hover); box-shadow: inset 0 0 0 1px var(--hover-line); }
+  .tree-row.selected, .picker li button.selected, .settings nav button.active { border-color: var(--select-line); background: var(--select); box-shadow: inset 0 0 0 1px var(--glass-edge); color: var(--text); }
+  .tree-row.drop { border-color: var(--accent); background: var(--select); }
+  .settings nav button:hover:not(.active) { border-color: var(--hover-line); background: var(--hover); }
+  .section-title:hover { color: var(--accent); }
+
+  .context-menu, .cm-tooltip.cm-tooltip-autocomplete {
+    border: 1px solid var(--button-line);
+    border-radius: var(--radius-s);
+    background: var(--surface-sunken);
+    box-shadow: 3px 3px 8px rgba(0, 20, 40, 0.38);
+  }
+  .context-menu { padding: 2px; }
+  .context-menu button { border: 1px solid transparent; padding-right: 24px; }
+  .context-menu button:hover { border-color: var(--select-line); background: var(--gloss), var(--select); }
+  /* The icon gutter of a Windows 7 menu. */
+  .context-menu::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 33px; width: 1px; background: var(--line); box-shadow: 1px 0 0 var(--glass-edge); pointer-events: none; }
+  .context-menu hr { margin: 3px 2px 3px 36px; }
+  .context-menu button:not(:has(svg)) { padding-left: 36px; }
+
+  .overlay { background: rgba(10, 36, 60, 0.28); }
+  /* A glass frame around an opaque client area. */
+  .modal {
+    border: 7px solid var(--frame-glass);
+    background: var(--surface) padding-box;
+    box-shadow: var(--shadow), inset 0 0 0 1px var(--frame-line);
+    backdrop-filter: blur(14px) saturate(1.6);
+  }
+  .modal h2 { color: var(--accent); font-size: 17px; font-weight: 400; }
+  .modal.picker { padding: 8px; }
+  .settings nav { background: var(--toolbar); }
+
+  .toast { border-color: var(--button-line); border-left: 4px solid var(--accent-bright); border-radius: 6px; background: linear-gradient(180deg, var(--surface), var(--surface-sunken)); box-shadow: 2px 3px 10px rgba(0, 20, 40, 0.35); }
+  .toast.error { border-left-color: var(--danger); }
+
+  kbd { border-color: var(--button-line); border-radius: var(--radius-s); background: var(--button); }
+  .count { border: 1px solid var(--hover-line); background: var(--hover); }
+}

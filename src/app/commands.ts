@@ -136,6 +136,7 @@ export const COMMANDS: Command[] = [
     name: "Switch between light and dark theme",
     run: () => updateSettings({ theme: document.documentElement.dataset.theme === "dark" ? "light" : "dark" }),
   },
+  { id: "aero", name: "Toggle Windows 7 Aero appearance", run: () => updateSettings({ aero: !useSettings.getState().aero }) },
   { id: "settings", name: "Open settings", hotkey: "Mod+,", run: () => showModal("settings") },
   { id: "vault-switch", name: "Switch vault", run: () => showModal("vaults") },
   { id: "vault-reveal", name: "Show vault in file manager", when: () => useVault.getState().info !== null, run: () => ipc.reveal("") },

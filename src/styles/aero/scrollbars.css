@@ -1,0 +1,16 @@
+/*
+ * Classic scrollbars with arrow buttons. Chromium ignores scrollbar button
+ * pseudo-classes behind a `:root` prefix, so these use the bare attribute.
+ */
+[data-skin="aero"] ::-webkit-scrollbar { width: 16px; height: 16px; }
+[data-skin="aero"] ::-webkit-scrollbar-track { background: var(--scroll-track); }
+[data-skin="aero"] ::-webkit-scrollbar-thumb { min-width: 24px; min-height: 24px; border: 1px solid var(--button-line); border-radius: 2px; background: var(--scroll-thumb); background-clip: border-box; box-shadow: inset 0 0 0 1px var(--glass-edge); }
+[data-skin="aero"] ::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+[data-skin="aero"] ::-webkit-scrollbar-thumb:horizontal { background: var(--button); }
+[data-skin="aero"] ::-webkit-scrollbar-thumb:horizontal:hover { background: var(--button-hover); }
+[data-skin="aero"] ::-webkit-scrollbar-button:single-button { display: block; width: 16px; height: 16px; background: var(--scroll-track) center / 8px 8px no-repeat; }
+[data-skin="aero"] ::-webkit-scrollbar-button:single-button:hover { background-color: hsl(var(--hue) 80% 60% / 0.35); }
+[data-skin="aero"] ::-webkit-scrollbar-button:vertical:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M4 2l3 4H1z' fill='%23627d95'/%3E%3C/svg%3E"); }
+[data-skin="aero"] ::-webkit-scrollbar-button:vertical:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M4 6L1 2h6z' fill='%23627d95'/%3E%3C/svg%3E"); }
+[data-skin="aero"] ::-webkit-scrollbar-button:horizontal:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2 4l4-3v6z' fill='%23627d95'/%3E%3C/svg%3E"); }
+[data-skin="aero"] ::-webkit-scrollbar-button:horizontal:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M6 4L2 7V1z' fill='%23627d95'/%3E%3C/svg%3E"); }

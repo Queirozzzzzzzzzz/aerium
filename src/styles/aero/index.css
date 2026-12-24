@@ -1,0 +1,10 @@
+/*
+ * The "Windows 7 Aero" skin. Every rule is scoped to `:root[data-skin="aero"]`,
+ * so turning the setting off leaves the default appearance untouched.
+ */
+@import "./tokens.css";
+@import "./frame.css";
+@import "./controls.css";
+@import "./scrollbars.css";
+@import "./content.css";
+@import "./icons.css";

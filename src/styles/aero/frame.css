@@ -1,0 +1,118 @@
+/* The window: wallpaper, glass title bar and controls, ribbon, sidebars, tabs, status bar. */
+:root[data-skin="aero"] {
+  body { isolation: isolate; }
+  body::before {
+    background:
+      radial-gradient(60% 40% at 18% 0%, var(--caustic), transparent 70%),
+      radial-gradient(40% 30% at 82% 8%, var(--caustic), transparent 70%);
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: var(--scene-opacity);
+    background: url("../../assets/aero/scene.svg") center bottom / cover no-repeat;
+    pointer-events: none;
+  }
+
+  /* The thin double edge of an Aero window. */
+  .app::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    border: 1px solid var(--frame-line);
+    box-shadow: inset 0 0 0 1px var(--glass-edge);
+    pointer-events: none;
+  }
+
+  .titlebar {
+    height: 38px;
+    background:
+      linear-gradient(115deg, transparent 8%, var(--glass) 14%, transparent 22%, transparent 30%, var(--glass) 36%, transparent 44%, transparent 68%, var(--glass) 76%, transparent 84%),
+      linear-gradient(180deg, var(--glass), transparent);
+  }
+  .titlebar-brand { text-shadow: var(--title-glow); }
+  .titlebar-brand small { color: var(--text); }
+  .titlebar-search {
+    flex-direction: row-reverse;
+    height: 25px;
+    border-color: var(--frame-line);
+    border-radius: var(--radius-s);
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    box-shadow: inset 0 1px 3px rgba(10, 40, 70, 0.22), 0 0 0 1px var(--glass-edge);
+    font-style: italic;
+  }
+  .titlebar-search:hover { background: var(--surface); box-shadow: var(--glow); filter: none; }
+
+  .window-controls { gap: 0; padding-right: 7px; }
+  .window-controls button {
+    position: relative;
+    width: 31px;
+    height: 21px;
+    margin-left: -1px;
+    border: 1px solid var(--frame-line);
+    border-top: 0;
+    border-radius: 0;
+    background: var(--gloss), var(--frame-glass);
+    box-shadow: inset 0 0 0 1px var(--glass-edge);
+    transition: box-shadow var(--ease), filter var(--ease);
+  }
+  .window-controls button:first-child { border-bottom-left-radius: 5px; }
+  .window-controls button:hover {
+    z-index: 1;
+    background: var(--gloss), hsl(var(--hue) 90% 55% / 0.75);
+    box-shadow: inset 0 0 0 1px var(--glass-edge), 0 0 10px 1px hsl(var(--hue) 95% 60% / 0.85);
+  }
+  .window-controls button.close {
+    width: 48px;
+    border-bottom-right-radius: 5px;
+    background: linear-gradient(180deg, #e6b0a6, #cf7564 48%, #b23f2b 50%, #c8604a);
+    color: #fff;
+  }
+  .window-controls button.close:hover {
+    background: linear-gradient(180deg, #fbc4b4, #ee7a5c 48%, #d5300f 50%, #f5803c);
+    box-shadow: inset 0 0 0 1px var(--glass-edge), 0 0 11px 1px rgba(240, 80, 40, 0.9);
+  }
+  .window-controls .lucide { stroke-width: 3; }
+  .window-controls .close .lucide { filter: drop-shadow(0 0 1px #4a1008); }
+
+  .ribbon .icon-btn:hover { box-shadow: var(--glow), inset 0 0 0 1px var(--glass-edge); }
+  .ribbon .icon-btn .lucide { width: 20px; height: 20px; transition: transform var(--ease); }
+  .ribbon .icon-btn:hover .lucide { transform: scale(1.1); }
+
+  .glass, .tab-group {
+    border-color: var(--frame-line);
+    box-shadow: inset 0 0 0 1px var(--glass-edge), var(--shadow-s);
+  }
+  .tab-group { background: var(--gloss), var(--frame-glass); }
+  .tab-group.focused { box-shadow: inset 0 0 0 1px var(--glass-edge), 0 0 10px hsl(var(--hue) 80% 50% / 0.45); }
+  .sidebar { background: var(--gloss), var(--frame-glass); }
+  .sidebar-tabs { padding-block: 5px 3px; border-bottom: 0; }
+  .sidebar-content { margin: 0 4px 4px; overflow: hidden; border: 1px solid var(--frame-line); border-radius: 2px; background: color-mix(in srgb, var(--surface) 92%, transparent); }
+  .pane-toolbar { border-bottom: 1px solid var(--line); background: var(--toolbar); }
+  /* The start screen shows the scenery instead of blurring it. */
+  .welcome { border-color: var(--frame-line); background: transparent; backdrop-filter: none; }
+
+  .tabbar { padding-top: 4px; }
+  .tabs { align-self: flex-end; align-items: flex-end; gap: 1px; }
+  .tab {
+    height: 27px;
+    border-color: var(--frame-line);
+    border-radius: 5px 5px 0 0;
+    background: var(--button);
+    box-shadow: inset 0 0 0 1px var(--glass-edge);
+    color: var(--text);
+    transition: box-shadow var(--ease);
+  }
+  .tab:hover { background: var(--button-hover); }
+  .tab.active { height: 30px; background: var(--surface); }
+  .tab-group.focused .tab.active { box-shadow: inset 0 2px 0 var(--accent-bright), inset 0 0 0 1px var(--glass-edge); }
+  .tab.drop { box-shadow: inset 3px 0 0 var(--accent-bright); }
+  .tab-close:hover { background: linear-gradient(180deg, #ee9a89, #c4432c); color: #fff; }
+  .tab-body { border-top-color: var(--frame-line); }
+
+  .statusbar { gap: 0; height: 24px; margin-top: 6px; border-top: 1px solid var(--frame-line); background: var(--gloss), var(--frame-glass); box-shadow: inset 0 1px 0 var(--glass-edge); color: var(--text); }
+  .statusbar > span { padding: 0 12px; border-left: 1px solid var(--line); box-shadow: inset 1px 0 0 var(--glass-edge); }
+}

@@ -1,0 +1,16 @@
+/* Accents inside the views: placeholders, canvas, graph, properties and tables. */
+:root[data-skin="aero"] {
+  .view-placeholder, .welcome { background: url("../../assets/aero/meadow.svg") center bottom / 100% auto no-repeat; }
+  .view-placeholder img, .vault-picker header img { transition: transform var(--ease), filter var(--ease); }
+  .view-placeholder img:hover, .vault-picker header img:hover { transform: translateY(-3px); filter: drop-shadow(0 0 12px hsl(var(--hue) 95% 60% / 0.8)); }
+
+  .properties { border-color: var(--hover-line); background: linear-gradient(180deg, var(--surface), var(--surface-sunken)); }
+  .chip, .markdown-body a.tag, .cm-tag { box-shadow: inset 0 0 0 1px var(--hover-line); background: var(--hover); }
+  .markdown-body th { background: var(--toolbar); }
+
+  .graph-panel, .canvas-toolbar { border-color: var(--frame-line); background: var(--toolbar); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--shadow-s); }
+  .canvas-toolbar { border-radius: var(--radius-l); }
+  .card { transition: box-shadow var(--ease); }
+  .react-flow__node:not(.selected):hover .card:not(.group-card) { box-shadow: var(--shadow-s), var(--glow); }
+  .card-title { border-radius: 4px 4px 0 0; background: var(--gloss), var(--select); }
+}

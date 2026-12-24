@@ -1,0 +1,77 @@
+:root[data-skin="aero"] {
+  --font-ui: "Segoe UI", system-ui, sans-serif;
+  --radius-s: 3px;
+  --radius: 4px;
+  --radius-l: 7px;
+  --ease: 220ms cubic-bezier(0.25, 0.6, 0.3, 1);
+
+  --sky: linear-gradient(180deg, #7db4e4 0%, #acd6f4 26%, #d3eef8 58%, #c9ecd6 80%, #9fd48f 100%);
+  --caustic: rgba(255, 255, 255, 0.75);
+  --scene-opacity: 1;
+  --glass: rgba(228, 242, 253, 0.55);
+  --glass-strong: rgba(242, 248, 253, 0.95);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --line: rgba(48, 88, 128, 0.22);
+  --surface: #ffffff;
+  --surface-sunken: #f0f6fb;
+  --text: #10233a;
+  --text-muted: #3d566f;
+  --text-faint: #6a8298;
+  --leaf: #3d9b35;
+  --shadow-s: 0 1px 3px rgba(12, 48, 84, 0.22);
+  --shadow: 0 0 0 1px rgba(12, 40, 70, 0.45), 0 8px 26px 3px rgba(8, 36, 66, 0.4);
+  --gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4) 48%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.25));
+
+  /* Skin-only tokens. */
+  --frame-line: rgba(22, 56, 90, 0.55);
+  --frame-glass: rgba(160, 200, 236, 0.62);
+  --title-glow: 0 0 6px #fff, 0 0 10px #fff, 0 0 14px #fff;
+  --button: linear-gradient(180deg, #f6f8fa 0%, #e9eef3 48%, #dae2ea 50%, #cbd6e0 100%);
+  --button-hover: linear-gradient(180deg, hsl(var(--hue) 90% 97%), hsl(var(--hue) 88% 92%) 48%, hsl(var(--hue) 84% 84%) 50%, hsl(var(--hue) 84% 78%));
+  --button-down: linear-gradient(180deg, hsl(var(--hue) 70% 86%), hsl(var(--hue) 68% 76%) 48%, hsl(var(--hue) 66% 66%) 50%, hsl(var(--hue) 70% 74%));
+  --button-line: #6f8597;
+  --glow: 0 0 7px hsl(var(--hue) 95% 58% / 0.65);
+  --select: linear-gradient(180deg, hsl(var(--hue) 100% 96% / 0.95), hsl(var(--hue) 92% 85% / 0.95));
+  --select-line: hsl(var(--hue) 70% 66%);
+  --hover: linear-gradient(180deg, hsl(var(--hue) 100% 98% / 0.9), hsl(var(--hue) 95% 92% / 0.85));
+  --hover-line: hsl(var(--hue) 75% 78%);
+  --toolbar: linear-gradient(180deg, #fbfdff 0%, #eaf2fa 45%, #dae7f4 55%, #e4eef8 100%);
+  --scroll-track: #eef0f2;
+  --scroll-thumb: linear-gradient(90deg, #f7f8f9 0%, #e4e7eb 45%, #cdd3d9 55%, #dde2e7 100%);
+  --scroll-thumb-hover: linear-gradient(90deg, hsl(var(--hue) 90% 93%), hsl(var(--hue) 82% 84%) 45%, hsl(var(--hue) 76% 70%) 55%, hsl(var(--hue) 82% 80%));
+}
+
+:root[data-skin="aero"][data-theme="dark"] {
+  --sky: linear-gradient(180deg, #04101f 0%, #0a2647 30%, #0d3a5a 58%, #0c3d42 80%, #0e3521 100%);
+  --caustic: rgba(90, 210, 255, 0.18);
+  --scene-opacity: 0.38;
+  --glass: rgba(30, 66, 104, 0.5);
+  --glass-strong: rgba(19, 40, 63, 0.96);
+  --glass-edge: rgba(170, 222, 255, 0.2);
+  --line: rgba(150, 205, 245, 0.18);
+  --surface: #0f2033;
+  --surface-sunken: #0a1827;
+  --text: #e2f0fb;
+  --text-muted: #a3c0d6;
+  --text-faint: #7593ab;
+  --leaf: #7fd873;
+  --shadow-s: 0 1px 3px rgba(0, 4, 10, 0.6);
+  --shadow: 0 0 0 1px rgba(0, 6, 14, 0.8), 0 10px 30px 4px rgba(0, 4, 10, 0.65);
+  --gloss: linear-gradient(180deg, rgba(190, 232, 255, 0.2), rgba(190, 232, 255, 0.09) 48%, rgba(190, 232, 255, 0) 50%, rgba(190, 232, 255, 0.05));
+
+  --frame-line: rgba(0, 6, 14, 0.85);
+  --frame-glass: rgba(34, 74, 116, 0.66);
+  --title-glow: 0 0 8px #03101e, 0 0 12px #03101e;
+  --button: linear-gradient(180deg, #34506b 0%, #2a435c 48%, #1f354b 50%, #22394f 100%);
+  --button-hover: linear-gradient(180deg, hsl(var(--hue) 55% 42%), hsl(var(--hue) 58% 34%) 48%, hsl(var(--hue) 70% 24%) 50%, hsl(var(--hue) 75% 32%));
+  --button-down: linear-gradient(180deg, hsl(var(--hue) 65% 18%), hsl(var(--hue) 70% 22%) 50%, hsl(var(--hue) 70% 28%));
+  --button-line: #6b8ba8;
+  --select: linear-gradient(180deg, hsl(var(--hue) 60% 34% / 0.9), hsl(var(--hue) 70% 25% / 0.9));
+  --select-line: hsl(var(--hue) 70% 52%);
+  --hover: linear-gradient(180deg, hsl(var(--hue) 60% 50% / 0.26), hsl(var(--hue) 70% 40% / 0.2));
+  --hover-line: hsl(var(--hue) 60% 55% / 0.5);
+  --toolbar: linear-gradient(180deg, #22405e 0%, #1a344f 45%, #132a42 55%, #173049 100%);
+  --scroll-track: #0d1d2e;
+  --scroll-thumb: linear-gradient(90deg, #3d5872, #2e465e 45%, #233950 55%, #2c445b);
+  --scroll-thumb-hover: linear-gradient(90deg, hsl(var(--hue) 55% 46%), hsl(var(--hue) 60% 36%) 45%, hsl(var(--hue) 70% 28%) 55%, hsl(var(--hue) 65% 36%));
+}

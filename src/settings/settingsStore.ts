@@ -8,6 +8,8 @@ export type EditorMode = "live" | "source" | "reading";
 
 export interface Settings {
   theme: ThemeChoice;
+  /** The Windows 7 Aero skin, layered over either theme. */
+  aero: boolean;
   accentHue: number;
   fontSize: number;
   readableWidth: boolean;
@@ -30,6 +32,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: "system",
+  aero: true,
   accentHue: 200,
   fontSize: 16,
   readableWidth: true,

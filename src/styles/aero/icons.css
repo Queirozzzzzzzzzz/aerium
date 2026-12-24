@@ -1,0 +1,50 @@
+/*
+ * Gives the line icons Windows 7 colours and glossy fills. The gradients are
+ * defined by `app/AeroIconDefs.tsx`.
+ */
+:root[data-skin="aero"] {
+  --ink-gold: #9a6a08;
+  --ink-blue: #17669f;
+  --ink-green: #25762f;
+  --ink-red: #a62c1d;
+  --ink-steel: #4f6a82;
+
+  .lucide { stroke-width: 1.7; }
+
+  :is(.lucide-folder, .lucide-folder-open, .lucide-folder-plus, .lucide-bookmark, .lucide-sticky-note, .lucide-tags, .lucide-vault, .lucide-pin) {
+    stroke: var(--ink-gold);
+    fill: url(#aero-gold);
+  }
+  :is(.lucide-file, .lucide-file-text, .lucide-files, .lucide-file-search, .lucide-file-pen, .lucide-copy, .lucide-book-open, .lucide-panel-left, .lucide-panel-right, .lucide-columns-2, .lucide-rows-2, .lucide-command) {
+    stroke: var(--ink-blue);
+    fill: url(#aero-paper);
+  }
+  :is(.lucide-layout-dashboard, .lucide-layout-template, .lucide-eye, .lucide-search) { stroke: var(--ink-blue); fill: url(#aero-blue); }
+  :is(.lucide-file-plus, .lucide-file-plus-2, .lucide-file-plus-corner, .lucide-file-image, .lucide-square-plus, .lucide-share-2, .lucide-waypoints) {
+    stroke: var(--ink-green);
+    fill: url(#aero-green);
+  }
+  :is(.lucide-plus, .lucide-arrow-left, .lucide-arrow-right, .lucide-undo-2, .lucide-redo-2) { stroke: var(--ink-green); stroke-width: 2.6; }
+  :is(.lucide-link, .lucide-external-link, .lucide-list, .lucide-list-tree, .lucide-list-collapse, .lucide-arrow-down-a-z, .lucide-maximize, .lucide-frame, .lucide-code, .lucide-pencil) {
+    stroke: var(--ink-blue);
+    stroke-width: 2;
+  }
+  .lucide-calendar-days { stroke: var(--ink-red); fill: url(#aero-paper); }
+  :is(.lucide-settings, .lucide-trash-2, .lucide-pin-off) { stroke: var(--ink-steel); fill: url(#aero-steel); }
+  .danger .lucide-trash-2 { stroke: var(--ink-red); fill: url(#aero-red); }
+
+  /* Primary buttons are saturated, so their icons stay white. */
+  .btn-primary .lucide { stroke: #fff; fill: none; }
+  .tree-icon { opacity: 1; }
+}
+
+:root[data-skin="aero"][data-theme="dark"] {
+  --ink-gold: #ffe08a;
+  --ink-blue: #a4dcff;
+  --ink-green: #a5eb8f;
+  --ink-red: #ffa696;
+  --ink-steel: #cfe0ee;
+
+  /* Softer fills keep the light outlines legible on dark glass. */
+  .lucide { fill-opacity: 0.45; }
+}

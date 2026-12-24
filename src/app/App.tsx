@@ -21,6 +21,7 @@ import { FileExplorer } from "../vault/FileExplorer";
 import { Workspace } from "../workspace/Workspace";
 import { VaultPicker } from "../vault/VaultPicker";
 import { useVault } from "../vault/vaultStore";
+import { AeroIconDefs } from "./AeroIconDefs";
 import { COMMANDS } from "./commands";
 import { Ribbon, type RibbonAction } from "./Ribbon";
 import { runCommand } from "./hotkeys";
@@ -97,6 +98,7 @@ export function App() {
   const info = useVault((s) => s.info);
   return (
     <div className="app">
+      <AeroIconDefs />
       <TitleBar vaultName={info?.name} onSearch={info ? () => showModal("switcher") : undefined} />
       {info ? (
         // Remounting on vault change drops all per-vault view state.

@@ -119,7 +119,7 @@ export function createGraphRenderer(element: HTMLElement, onClick: (node: GraphN
     palette = readPalette();
     repaint();
   });
-  theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "style"] });
+  theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-skin", "style"] });
 
   return {
     setData(data: GraphData, centerId: string) {

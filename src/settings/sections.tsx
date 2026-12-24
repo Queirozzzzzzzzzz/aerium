@@ -16,6 +16,12 @@ export function Appearance() {
         options={{ system: "Match the system", light: "Light sky", dark: "Deep ocean" }}
         onChange={(theme) => updateSettings({ theme })}
       />
+      <Toggle
+        label="Windows 7 Aero"
+        hint="Glass frame, colourful icons and classic controls"
+        value={s.aero}
+        onChange={(aero) => updateSettings({ aero })}
+      />
       <Row label="Accent colour">
         <input
           type="range"
