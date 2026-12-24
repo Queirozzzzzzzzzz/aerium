@@ -16,6 +16,7 @@ pub fn run() {
             commands::list_files,
             commands::read_file,
             commands::read_files,
+            commands::read_binary,
             commands::write_file,
             commands::create_file,
             commands::create_binary,

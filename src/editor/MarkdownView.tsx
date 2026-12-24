@@ -1,4 +1,3 @@
-import { TriangleAlert } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { maskCode } from "../markdown/code";
 import { findSubpathLine } from "../markdown/headings";
@@ -7,33 +6,15 @@ import { ReadingView } from "../markdown/ReadingView";
 import { useSettings } from "../settings/settingsStore";
 import { dirname, join, stem } from "../shared/path";
 import { attempt, toast } from "../shared/ui/overlayStore";
-import {
-  editDocument, keepDocument, openDocument, releaseDocument, reloadDocument, useDocuments, type Document,
-} from "../vault/documents";
+import { editDocument, useDocuments } from "../vault/documents";
 import { renamePath, validateName } from "../vault/fileActions";
 import { updateView } from "../workspace/layout";
 import { change } from "../workspace/store";
 import type { ViewProps } from "../workspace/views/types";
+import { ConflictBar, useDocument } from "./documentView";
 import { MarkdownEditor } from "./MarkdownEditor";
 import { PropertiesPanel } from "./PropertiesPanel";
 import "./editor.css";
-
-function useDocument(path: string): Document | null {
-  const [doc, setDoc] = useState<Document | null>(null);
-  useEffect(() => {
-    let mounted = true;
-    const opening = openDocument(path);
-    opening.then(
-      (opened) => mounted && setDoc(opened),
-      (error) => toast(`Could not open ${path}: ${error}`, "error"),
-    );
-    return () => {
-      mounted = false;
-      void opening.then(releaseDocument, () => {});
-    };
-  }, [path]);
-  return doc;
-}
 
 /** The note's name, editable in place. */
 function InlineTitle({ path }: { path: string }) {
@@ -63,7 +44,7 @@ function InlineTitle({ path }: { path: string }) {
 
 export function MarkdownView({ tab }: ViewProps) {
   const path = tab.view.path!;
-  const doc = useDocument(path);
+  const [doc] = useDocument(path);
   const status = useDocuments((s) => s[path]);
   const defaultMode = useSettings((s) => s.defaultMode);
   const readable = useSettings((s) => s.readableWidth);
@@ -93,18 +74,7 @@ export function MarkdownView({ tab }: ViewProps) {
 
   return (
     <div className="markdown-view">
-      {status?.conflict && (
-        <div className="conflict-bar" role="alert">
-          <TriangleAlert size={15} />
-          <span>This file changed on disk while you had unsaved edits.</span>
-          <button className="btn" onClick={() => attempt(() => reloadDocument(path))}>
-            Use disk version
-          </button>
-          <button className="btn btn-primary" onClick={() => attempt(() => keepDocument(path))}>
-            Keep my version
-          </button>
-        </div>
-      )}
+      {status?.conflict && <ConflictBar path={path} />}
       <div ref={scroller} className="note-scroll">
         <div className={`note ${readable ? "readable" : ""}`}>
           <InlineTitle key={path} path={path} />

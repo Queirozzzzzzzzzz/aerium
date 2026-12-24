@@ -47,6 +47,8 @@ export const ipc = {
   list: () => invoke<FileEntry[]>("list_files", { vault: root() }),
   read: (path: string) => invoke<string>("read_file", { vault: root(), path }),
   readMany: (paths: string[]) => invoke<(string | null)[]>("read_files", { vault: root(), paths }),
+  readBinary: async (path: string) =>
+    new Uint8Array(await invoke<ArrayBuffer>("read_binary", { vault: root(), path })),
   /** Fails with a CONFLICT error if the file no longer holds `expected`. */
   write: (path: string, content: string, expected: string | null = null) =>
     invoke<void>("write_file", { vault: root(), path, content, expected }),

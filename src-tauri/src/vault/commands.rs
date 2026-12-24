@@ -3,7 +3,7 @@
 use percent_encoding::percent_decode_str;
 use rayon::prelude::*;
 use serde::Serialize;
-use tauri::ipc::{InvokeBody, Request};
+use tauri::ipc::{InvokeBody, Request, Response};
 use tauri::{AppHandle, Manager, State};
 
 use super::{fs_ops, paths, watcher, OpenVault, VaultState};
@@ -53,6 +53,13 @@ pub fn list_files(state: State<VaultState>, vault: String) -> Result<Vec<fs_ops:
 #[tauri::command(async)]
 pub fn read_file(state: State<VaultState>, vault: String, path: String) -> Result<String> {
     fs_ops::read_text(&paths::resolve(&state.root(&vault)?, &path)?)
+}
+
+/// Raw bytes, for extracting text from documents.
+#[tauri::command(async)]
+pub fn read_binary(state: State<VaultState>, vault: String, path: String) -> Result<Response> {
+    let target = paths::resolve(&state.root(&vault)?, &path)?;
+    Ok(Response::new(std::fs::read(target)?))
 }
 
 /// Batch read used for indexing. Unreadable files are reported as `None`.

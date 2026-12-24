@@ -1,9 +1,10 @@
 import { useVirtualizer } from "@tanstack/react-virtual";
 import {
   ArrowDownAZ, Bookmark, ChevronRight, Columns2, Copy, SquarePlus, ExternalLink, File, FileImage, FilePen, FilePlus, FileText,
-  Folder, FolderOpen, FolderPlus, LayoutDashboard, ListCollapse, Trash2,
+  FileType, Folder, FolderOpen, FolderPlus, LayoutDashboard, ListCollapse, Trash2,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent, type MouseEvent } from "react";
+import { canExtract } from "../extract";
 import { isBookmarked, toggleBookmark } from "../features/bookmarks";
 import { useSettings } from "../settings/settingsStore";
 import { DRAG_PATH, getDragPaths, hasOsFiles, setDragPaths } from "../shared/drag";
@@ -12,7 +13,7 @@ import { basename, dirname, displayName, extname, fileKind, isInside, join } fro
 import { attempt, confirmAction, showMenu, type MenuEntry } from "../shared/ui/overlayStore";
 import type { OpenTarget } from "../workspace/layout";
 import { openFile, useActiveFile } from "../workspace/store";
-import { createCanvas, createFolder, createNote, deletePath, duplicateFile, moveInto, renamePath, validateName } from "./fileActions";
+import { createCanvas, createFolder, createNote, deletePath, duplicateFile, extractToText, moveInto, renamePath, validateName } from "./fileActions";
 import { droppedEntries, importEntries } from "./importFiles";
 import { extend, single, toggle, topLevel } from "./selection";
 import { visibleRows, type TreeRow } from "./tree";
@@ -22,7 +23,7 @@ import "./explorer.css";
 
 const ROW_HEIGHT = 28;
 
-const ICONS = { markdown: FileText, canvas: LayoutDashboard, image: FileImage } as Record<string, typeof File>;
+const ICONS = { markdown: FileText, canvas: LayoutDashboard, image: FileImage, text: FileText } as Record<string, typeof File>;
 
 const setExpanded = (path: string, open: boolean) => {
   const others = useVault.getState().data.expanded.filter((p) => p !== path);
@@ -114,6 +115,16 @@ export function FileExplorer() {
     if (moved.length) setSelection({ paths: new Set(moved), cursor: moved[0]!, anchor: moved[0]! });
   };
 
+  const extract = async (paths: string[]) => {
+    const saved: string[] = [];
+    for (const path of paths) {
+      await attempt(async () => {
+        saved.push(await extractToText(path));
+      });
+    }
+    if (saved[0]) setSelection({ paths: new Set(saved), cursor: saved[0], anchor: saved[0] });
+  };
+
   const menuForMany = (paths: string[]): MenuEntry[] => {
     const only = paths.filter(isFile);
     const bookmarks = paths.map((value) => ({ type: isFile(value) ? "file" : "folder", value }) as const);
@@ -130,6 +141,10 @@ export function FileExplorer() {
           },
         },
       );
+    }
+    const documents = only.filter((p) => canExtract(extname(p)));
+    if (documents.length) {
+      items.push({ label: `Extract text from ${documents.length} to .txt`, icon: FileType, action: () => extract(documents) });
     }
     items.push(
       {
@@ -185,6 +200,9 @@ export function FileExplorer() {
     items.push("separator", { label: "Rename", icon: FilePen, action: () => setRenaming(entry.path) });
     if (!entry.isDir) {
       items.push({ label: "Make a copy", icon: Copy, action: () => attempt(() => duplicateFile(entry.path)) });
+    }
+    if (!entry.isDir && canExtract(extname(entry.path))) {
+      items.push({ label: "Extract text to .txt", icon: FileType, action: () => extract([entry.path]) });
     }
     const bookmark = { type: entry.isDir ? "folder" : "file", value: entry.path } as const;
     items.push(

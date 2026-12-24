@@ -14,7 +14,7 @@ A local-first desktop Markdown knowledge base inspired by Obsidian, with its own
 
 ## Stack
 
-Tauri 2 (Rust, WebView2), React 19, TypeScript (strict), Vite, zustand, CodeMirror 6, markdown-it + DOMPurify, KaTeX, highlight.js, yaml, force-graph, @xyflow/react, react-resizable-panels v4 (numeric sizes are pixels), @tanstack/react-virtual, fuzzysort, dayjs, lucide-react.
+Tauri 2 (Rust, WebView2), React 19, TypeScript (strict), Vite, zustand, CodeMirror 6, markdown-it + DOMPurify, KaTeX, highlight.js, yaml, force-graph, @xyflow/react, react-resizable-panels v4 (numeric sizes are pixels), @tanstack/react-virtual, fuzzysort, dayjs, lucide-react, pdfjs-dist and fflate (text extraction).
 
 ## Commands
 
@@ -50,6 +50,7 @@ src/
   markdown/         link, tag, heading and frontmatter parsing; markdown-it plugins; reading view
   editor/           CodeMirror setup, livePreview/, autocomplete, attachments, properties
   workspace/        layout.ts (pure model), store, tabs and splits, viewRegistry
+  extract/          document to plain text (PDF, Office, OpenDocument, EPUB, RTF, HTML)
   sidebar/ search/ graph/ canvas/ features/ settings/ styles/
 ```
 

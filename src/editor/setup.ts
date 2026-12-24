@@ -103,6 +103,31 @@ function onPaste(event: ClipboardEvent, view: EditorView): boolean {
   return true;
 }
 
+/** Passes what is typed on to the editor's document. */
+const saveEdits = EditorView.updateListener.of((update) => {
+  const doc = editorDocuments.get(update.view);
+  if (doc && update.docChanged && !update.transactions.some((t) => t.annotation(external))) {
+    editDocument(doc, update.state.doc.toString(), update.view);
+  }
+});
+
+/** A plain text editor: none of the Markdown behaviour. */
+export function createTextState(content: string, settings: Settings): EditorState {
+  return EditorState.create({
+    doc: content,
+    extensions: [
+      history(),
+      drawSelection(),
+      highlightSelectionMatches(),
+      search({ top: true }),
+      EditorView.lineWrapping,
+      modeExtensions("source", settings),
+      keymap.of([...searchKeymap, ...historyKeymap, ...defaultKeymap]),
+      saveEdits,
+    ],
+  });
+}
+
 export function createState(content: string, path: string, mode: EditorMode, settings: Settings): EditorState {
   return EditorState.create({
     doc: content,
@@ -136,12 +161,7 @@ export function createState(content: string, path: string, mode: EditorMode, set
         paste: onPaste,
         focus: (_, view) => void (activeEditor = view),
       }),
-      EditorView.updateListener.of((update) => {
-        const doc = editorDocuments.get(update.view);
-        if (doc && update.docChanged && !update.transactions.some((t) => t.annotation(external))) {
-          editDocument(doc, update.state.doc.toString(), update.view);
-        }
-      }),
+      saveEdits,
     ],
   });
 }

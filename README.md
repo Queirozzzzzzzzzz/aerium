@@ -8,7 +8,8 @@ Built with Tauri, React and TypeScript.
 
 - **Vaults:** create, open and switch between folders. Existing Obsidian vaults work as they are.
 - **Files:** explorer with create, rename, move (drag and drop), duplicate and delete to the recycle bin; select several with Ctrl+click, Shift+click or Ctrl+A to move, copy, bookmark or delete them together; drop files and folders from Windows onto a folder or canvas to copy them in.
-- **Editor:** live preview, source mode and reading view; tables, code blocks, callouts, task lists, LaTeX, embeds; paste or drop attachments.
+- **Text extraction:** right-click a PDF, Word (`.docx`), PowerPoint (`.pptx`), Excel (`.xlsx`), OpenDocument (`.odt`, `.ods`, `.odp`), EPUB, RTF or HTML file to save its text as a `.txt` beside it. Done offline.
+- **Editor:** live preview, source mode and reading view, plus plain editing of `.txt` files; tables, code blocks, callouts, task lists, LaTeX, embeds; paste or drop attachments.
 - **Links:** `[[wikilinks]]` with suggestions, headings and aliases; backlinks, unlinked mentions, outgoing links; links update when files are renamed.
 - **Organising:** global search, tags, properties (YAML frontmatter), bookmarks, daily notes, templates.
 - **Views:** tabs and split panes, global and local graph, and a canvas in the open JSON Canvas format.
@@ -97,6 +98,7 @@ All shortcuts can be changed in Settings → Hotkeys.
 - Raw HTML in notes is sanitised, and remote images are not loaded.
 - Footnotes and Mermaid diagrams are shown as plain text.
 - Links inside frontmatter are not indexed or updated on rename.
+- Text extraction does not read scanned pages (no OCR) or the old `.doc`, `.xls` and `.ppt` formats.
 
 ## Project layout
 

@@ -34,3 +34,4 @@
 - Multiple selection in the explorer, including dragging and deleting several items.
 - Visual frame rate of large graphs.
 - The Aero skin inside the Tauri window (checked in headless Edge with a mocked backend), including the graph view and frame rate.
+- Text extraction inside the Tauri window (parsers are unit tested; the menu actions, PDF worker, character maps and real-world documents are not).
