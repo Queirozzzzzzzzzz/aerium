@@ -11,8 +11,8 @@ const exists = (path: string) => {
 };
 
 /** `Untitled.md`, `Untitled 1.md`, … whichever is free in `folder`. */
-export function uniquePath(folder: string, name: string): string {
-  const extension = extname(name) ? name.slice(name.lastIndexOf(".")) : "";
+export function uniquePath(folder: string, name: string, isDir = false): string {
+  const extension = !isDir && extname(name) ? name.slice(name.lastIndexOf(".")) : "";
   const base = extension ? stem(name) : name;
   let candidate = join(folder, name);
   for (let i = 1; exists(candidate); i++) candidate = join(folder, `${base} ${i}${extension}`);

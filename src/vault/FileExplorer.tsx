@@ -6,13 +6,14 @@ import {
 import { useEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
 import { isBookmarked, toggleBookmark } from "../features/bookmarks";
 import { useSettings } from "../settings/settingsStore";
-import { DRAG_PATH } from "../shared/drag";
+import { DRAG_PATH, hasOsFiles } from "../shared/drag";
 import { ipc, type FileEntry } from "../shared/ipc";
 import { basename, dirname, displayName, extname, fileKind, isInside, join } from "../shared/path";
 import { attempt, confirmAction, showMenu, type MenuEntry } from "../shared/ui/overlayStore";
 import type { OpenTarget } from "../workspace/layout";
 import { openFile, targetFor, useActiveFile } from "../workspace/store";
 import { createCanvas, createFolder, createNote, deletePath, duplicateFile, moveInto, renamePath, validateName } from "./fileActions";
+import { droppedEntries, importEntries } from "./importFiles";
 import { visibleRows, type TreeRow } from "./tree";
 import { updateVaultData, useVault } from "./vaultStore";
 import type { SortOrder } from "./vaultData";
@@ -174,7 +175,7 @@ export function FileExplorer() {
 
   const dragProps = (folder: string) => ({
     onDragOver: (event: DragEvent) => {
-      if (!event.dataTransfer.types.includes(DRAG_PATH)) return;
+      if (!event.dataTransfer.types.includes(DRAG_PATH) && !hasOsFiles(event.dataTransfer)) return;
       event.preventDefault();
       event.stopPropagation();
       setDropTarget(folder);
@@ -182,6 +183,17 @@ export function FileExplorer() {
     onDrop: (event: DragEvent) => {
       const path = event.dataTransfer.getData(DRAG_PATH);
       setDropTarget(null);
+      if (hasOsFiles(event.dataTransfer)) {
+        event.preventDefault();
+        event.stopPropagation();
+        const entries = droppedEntries(event.dataTransfer);
+        void attempt(async () => {
+          const added = await importEntries(entries, folder);
+          if (folder) setExpanded(folder, true);
+          if (added[0]) setSelected(added[0]);
+        });
+        return;
+      }
       if (!path) return;
       event.preventDefault();
       event.stopPropagation();

@@ -7,7 +7,7 @@ Built with Tauri, React and TypeScript.
 ## Features
 
 - **Vaults:** create, open and switch between folders. Existing Obsidian vaults work as they are.
-- **Files:** explorer with create, rename, move (drag and drop), duplicate and delete to the recycle bin.
+- **Files:** explorer with create, rename, move (drag and drop), duplicate and delete to the recycle bin; drop files and folders from Windows onto a folder or canvas to copy them in.
 - **Editor:** live preview, source mode and reading view; tables, code blocks, callouts, task lists, LaTeX, embeds; paste or drop attachments.
 - **Links:** `[[wikilinks]]` with suggestions, headings and aliases; backlinks, unlinked mentions, outgoing links; links update when files are renamed.
 - **Organising:** global search, tags, properties (YAML frontmatter), bookmarks, daily notes, templates.

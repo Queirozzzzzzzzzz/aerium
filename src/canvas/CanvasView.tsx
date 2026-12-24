@@ -4,10 +4,12 @@ import {
 import "@xyflow/react/dist/style.css";
 import fuzzysort from "fuzzysort";
 import { useRef, useState, type DragEvent, type MouseEvent } from "react";
-import { DRAG_PATH } from "../shared/drag";
+import { attachmentFolder } from "../editor/attachments";
+import { DRAG_PATH, hasOsFiles } from "../shared/drag";
 import { displayName, dirname, extname } from "../shared/path";
-import { promptText } from "../shared/ui/overlayStore";
+import { attempt, promptText } from "../shared/ui/overlayStore";
 import { Picker } from "../shared/ui/Picker";
+import { droppedEntries, importEntries } from "../vault/importFiles";
 import { useVault } from "../vault/vaultStore";
 import type { ViewProps } from "../workspace/views/types";
 import { CanvasToolbar } from "./CanvasToolbar";
@@ -86,7 +88,23 @@ function Canvas({ path }: { path: string }) {
     setEdges((all) => all.map((e) => (e.selected ? { ...toFlowEdge({ ...e.data!.item, color }), selected: true } : e)));
   };
 
+  /** Copies files from outside the app to the attachment folder, one card each. */
+  const importCards = (data: DataTransfer, at: XYPosition) => {
+    const entries = droppedEntries(data).filter((e) => e.isFile);
+    void attempt(async () => {
+      const folder = attachmentFolder(useVault.getState().data.attachmentFolder, path);
+      const files = await importEntries(entries, folder);
+      // Cascaded, so that the cards do not hide one another.
+      files.forEach((file, i) => add("file", { x: at.x + i * 40, y: at.y + i * 40 }, { file }));
+    });
+  };
+
   const drop = (event: DragEvent) => {
+    if (hasOsFiles(event.dataTransfer)) {
+      event.preventDefault();
+      importCards(event.dataTransfer, flow.screenToFlowPosition({ x: event.clientX, y: event.clientY }));
+      return;
+    }
     const file = event.dataTransfer.getData(DRAG_PATH);
     if (!file || useVault.getState().files.get(file)?.isDir) return;
     event.preventDefault();
@@ -105,7 +123,9 @@ function Canvas({ path }: { path: string }) {
     <div
       ref={host}
       className="canvas-view"
-      onDragOver={(e) => e.dataTransfer.types.includes(DRAG_PATH) && e.preventDefault()}
+      onDragOver={(e) =>
+        (e.dataTransfer.types.includes(DRAG_PATH) || hasOsFiles(e.dataTransfer)) && e.preventDefault()
+      }
       onDrop={drop}
       onDoubleClick={(e) => {
         if ((e.target as HTMLElement).classList.contains("react-flow__pane")) {
