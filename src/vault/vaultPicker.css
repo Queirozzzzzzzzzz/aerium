@@ -1,0 +1,24 @@
+.vault-picker { display: flex; flex-direction: column; align-items: center; gap: 18px; width: min(460px, 100%); margin: auto; }
+.vault-picker header { text-align: center; }
+.vault-picker header img { width: 76px; height: 76px; filter: drop-shadow(0 8px 16px rgba(22, 100, 160, 0.3)); }
+.vault-picker h1 { font-size: 30px; font-weight: 300; letter-spacing: 0.02em; }
+.vault-picker header p { color: var(--text-muted); }
+.vault-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.vault-recent { width: 100%; max-height: 40vh; margin: 0; padding: 6px; overflow: auto; list-style: none; }
+.vault-recent li { display: flex; align-items: center; gap: 4px; border-radius: var(--radius); }
+.vault-recent li:hover { background: var(--accent-soft); }
+.vault-recent li > button:first-child {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.vault-recent span { display: flex; flex-direction: column; min-width: 0; }
+.vault-recent small { overflow: hidden; color: var(--text-muted); text-overflow: ellipsis; white-space: nowrap; }
+.welcome { display: flex; flex: 1; min-height: 0; margin: 0 8px 8px; padding: 24px; overflow: auto; }

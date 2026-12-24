@@ -1,0 +1,73 @@
+.canvas-view { position: relative; flex: 1; min-height: 0; height: 100%; }
+.canvas-view .react-flow {
+  --xy-background-color: transparent;
+  --xy-background-pattern-color: var(--graph-link);
+  --xy-edge-stroke: var(--text-faint);
+  --xy-edge-stroke-width: 2;
+  --xy-edge-stroke-selected: var(--accent-bright);
+  --xy-edge-label-background-color: var(--surface);
+  --xy-edge-label-color: var(--text);
+  --xy-resize-background-color: var(--accent-bright);
+  --xy-selection-background-color: var(--accent-soft);
+}
+.canvas-view .react-flow__handle { width: 10px; height: 10px; border: 2px solid var(--surface); background: var(--accent-bright); opacity: 0; transition: opacity var(--ease); }
+.canvas-view .react-flow__node:hover .react-flow__handle, .canvas-view .react-flow__node.selected .react-flow__handle { opacity: 1; }
+
+/* React Flow styles its built-in "group" type; ours is drawn by the card. */
+.canvas-view .react-flow__node-group { padding: 0; border: 0; border-radius: var(--radius-l); background: none; box-shadow: none; }
+.canvas-view .react-flow__attribution { background: transparent; font-size: 9px; opacity: 0.55; }
+
+.card {
+  --card-color: var(--line);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--card-color);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow-s);
+  transition: box-shadow var(--ease);
+}
+.react-flow__node.selected .card { border-color: var(--accent-bright); box-shadow: var(--shadow), 0 0 0 3px var(--accent-soft); }
+.card-body { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.card-content { flex: 1; min-height: 0; padding: 10px 14px; overflow: auto; font-size: 14px; user-select: none; }
+.card-content > .embed:only-child > .embed-note, .card-content > p:only-child .embed-note { margin: 0; }
+textarea.card-editor { width: 100%; height: 100%; padding: 10px 14px; border: 0; border-radius: inherit; background: none; font: 13px/1.55 var(--font-mono); resize: none; outline: none; user-select: text; }
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 14px 14px 0 0;
+  background: var(--gloss), var(--accent-soft);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.link-card { align-items: center; justify-content: center; gap: 10px; padding: 14px; }
+.card-url { max-width: 100%; overflow: hidden; color: var(--accent); white-space: nowrap; text-overflow: ellipsis; }
+.group-card { background: color-mix(in srgb, var(--card-color) 14%, transparent); box-shadow: none; }
+.group-label { position: absolute; bottom: 100%; left: 4px; margin-bottom: 4px; padding: 2px 8px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+textarea.group-label { width: 240px; height: 30px; border: 1px solid var(--accent-bright); border-radius: var(--radius-s); background: var(--surface); }
+
+.canvas-toolbar {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 24px;
+  background: var(--gloss), var(--glass-strong);
+  box-shadow: var(--shadow);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.canvas-toolbar hr { width: 1px; height: 18px; margin: 0 3px; border: 0; background: var(--line); }
+.swatch { width: 17px; height: 17px; padding: 0; border: 1px solid var(--glass-edge); border-radius: 50%; box-shadow: var(--shadow-s); cursor: pointer; }
+.swatch.none { background: var(--surface); }

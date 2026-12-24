@@ -1,0 +1,20 @@
+.graph-view { position: relative; flex: 1; min-height: 0; height: 100%; overflow: hidden; }
+.graph-canvas { position: absolute; inset: 0; }
+.graph-controls { position: absolute; top: 10px; right: 10px; display: flex; gap: 4px; }
+.graph-panel {
+  position: absolute;
+  top: 46px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 230px;
+  padding: 12px;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius);
+  background: var(--gloss), var(--glass-strong);
+  box-shadow: var(--shadow);
+}
+.graph-panel label { display: flex; align-items: center; gap: 8px; }
+.graph-panel input[type="range"] { flex: 1; }
+.graph-count { position: absolute; bottom: 8px; left: 12px; color: var(--text-faint); font-size: 11px; pointer-events: none; }

@@ -1,0 +1,46 @@
+.explorer { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.pane-toolbar { display: flex; justify-content: center; gap: 2px; padding: 5px 8px; }
+.explorer-scroll { flex: 1; min-height: 0; margin: 0 4px 4px; overflow: auto; border-radius: var(--radius); outline: none; }
+.explorer-scroll.drop { box-shadow: inset 0 0 0 2px var(--accent-soft); }
+.tree-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 28px;
+  padding-right: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+.tree-row:hover { background: var(--accent-soft); }
+.tree-row.selected { background: var(--gloss), var(--accent-soft); border-color: var(--line); }
+.tree-row.open .tree-name { color: var(--accent); font-weight: 600; }
+.tree-row.drop { border-color: var(--accent-bright); background: var(--accent-soft); }
+.chevron { flex: none; color: var(--text-faint); transition: transform var(--ease); }
+.chevron.down { transform: rotate(90deg); }
+.tree-icon { flex: none; color: var(--accent); opacity: 0.8; }
+.tree-name { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tree-badge {
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--text-muted);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.tree-rename {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 0 5px;
+  border: 1px solid var(--accent-bright);
+  border-radius: 5px;
+  background: var(--surface);
+  outline: none;
+  user-select: text;
+}
+.tree-rename[aria-invalid="true"] { border-color: var(--danger); }

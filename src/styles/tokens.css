@@ -1,0 +1,75 @@
+/* Frutiger Aero design tokens. `--hue` is the user's accent colour. */
+:root {
+  --hue: 200;
+  --font-size: 16px;
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --radius-s: 7px;
+  --radius: 11px;
+  --radius-l: 16px;
+  --ease: 170ms cubic-bezier(0.3, 0.7, 0.3, 1);
+  --line-width: 44rem;
+
+  color-scheme: light;
+  --sky: linear-gradient(165deg, #bfe4fb 0%, #dff3fd 34%, #e6f8f4 68%, #d5f0df 100%);
+  --caustic: rgba(255, 255, 255, 0.7);
+  --glass: rgba(255, 255, 255, 0.5);
+  --glass-strong: rgba(250, 254, 255, 0.86);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  --line: rgba(44, 110, 156, 0.16);
+  --graph-link: rgba(44, 110, 156, 0.34);
+  --surface: #fcfeff;
+  --surface-sunken: #eef7fc;
+  --text: #16324a;
+  --text-muted: #55728a;
+  --text-faint: #8aa2b5;
+  --accent: hsl(var(--hue) 84% 40%);
+  --accent-bright: hsl(var(--hue) 90% 56%);
+  --accent-soft: hsl(var(--hue) 90% 50% / 0.13);
+  --on-accent: #fff;
+  --leaf: #2f9a5b;
+  --danger: #c93b50;
+  --mark: rgba(255, 213, 79, 0.45);
+  --shadow-s: 0 1px 2px rgba(22, 80, 122, 0.14), 0 2px 8px rgba(22, 80, 122, 0.08);
+  --shadow: 0 10px 30px rgba(22, 80, 122, 0.16), 0 2px 6px rgba(22, 80, 122, 0.1);
+  --gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.35) 48%, rgba(255, 255, 255, 0.08) 52%, rgba(255, 255, 255, 0.3));
+  --syn-keyword: #7b46c9;
+  --syn-string: #18794e;
+  --syn-number: #b35a00;
+  --syn-comment: #7a8f9f;
+  --syn-function: #0b66c2;
+  --syn-type: #0e7c86;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sky: linear-gradient(165deg, #06182a 0%, #0a2540 38%, #0a2c38 72%, #0c2e27 100%);
+  --caustic: rgba(90, 200, 255, 0.13);
+  --glass: rgba(24, 58, 88, 0.42);
+  --glass-strong: rgba(16, 40, 62, 0.92);
+  --glass-edge: rgba(150, 218, 255, 0.14);
+  --line: rgba(140, 206, 245, 0.13);
+  --graph-link: rgba(140, 206, 245, 0.3);
+  --surface: #0e2032;
+  --surface-sunken: #0a1928;
+  --text: #dcedf9;
+  --text-muted: #92b1c8;
+  --text-faint: #63829a;
+  --accent: hsl(var(--hue) 88% 64%);
+  --accent-bright: hsl(var(--hue) 95% 70%);
+  --accent-soft: hsl(var(--hue) 90% 62% / 0.17);
+  --on-accent: #04233a;
+  --leaf: #6fd49a;
+  --danger: #ff7b8d;
+  --mark: rgba(255, 205, 70, 0.28);
+  --shadow-s: 0 1px 2px rgba(0, 6, 14, 0.5), 0 2px 8px rgba(0, 6, 14, 0.3);
+  --shadow: 0 14px 38px rgba(0, 6, 14, 0.55), 0 2px 8px rgba(0, 6, 14, 0.4);
+  --gloss: linear-gradient(180deg, rgba(190, 232, 255, 0.17), rgba(190, 232, 255, 0.06) 48%, rgba(190, 232, 255, 0) 52%, rgba(190, 232, 255, 0.04));
+  --syn-keyword: #c9a3ff;
+  --syn-string: #7fdcab;
+  --syn-number: #ffbd73;
+  --syn-comment: #6c8ba2;
+  --syn-function: #7cc4ff;
+  --syn-type: #6adbe0;
+}
