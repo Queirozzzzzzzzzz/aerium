@@ -12,7 +12,8 @@ import { openExternal, openLink } from "../markdown/openLink";
 import { isExternalUrl } from "../markdown/links";
 import { searchFor } from "../search/searchStore";
 import type { EditorMode, Settings } from "../settings/settingsStore";
-import { DRAG_PATH } from "../shared/drag";
+import { getDragPaths } from "../shared/drag";
+import { useVault } from "../vault/vaultStore";
 import { editDocument, type Document } from "../vault/documents";
 import { targetFor } from "../workspace/store";
 import { embedText, insertFiles } from "./attachments";
@@ -85,8 +86,9 @@ function onMouseDown(event: MouseEvent, view: EditorView): boolean {
 function onDrop(event: DragEvent, view: EditorView): boolean {
   const at = view.posAtCoords({ x: event.clientX, y: event.clientY }) ?? view.state.doc.length;
   const files = [...(event.dataTransfer?.files ?? [])];
-  const path = event.dataTransfer?.getData(DRAG_PATH);
-  if (path) insertText(view, embedText(path), at);
+  const paths = event.dataTransfer ? getDragPaths(event.dataTransfer) : [];
+  const notes = paths.filter((p) => !useVault.getState().files.get(p)?.isDir);
+  if (paths.length) insertText(view, notes.map(embedText).join("\n"), at);
   else if (files.length) insertFiles(view, view.state.facet(notePath), files, at);
   else return false;
   event.preventDefault();

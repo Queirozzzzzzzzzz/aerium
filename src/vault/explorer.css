@@ -3,6 +3,7 @@
 .explorer-scroll { flex: 1; min-height: 0; margin: 0 4px 4px; overflow: auto; border-radius: var(--radius); outline: none; }
 .explorer-scroll.drop { box-shadow: inset 0 0 0 2px var(--accent-soft); }
 .tree-row {
+  user-select: none;
   position: absolute;
   top: 0;
   left: 0;

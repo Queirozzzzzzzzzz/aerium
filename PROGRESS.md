@@ -31,5 +31,6 @@
 - Drag and drop with a real pointer (tested with simulated drag events).
 - Creating a vault through the folder dialog, and dropping an OS file into the editor.
 - Dropping files and folders from Windows onto the explorer and canvases.
+- Multiple selection in the explorer, including dragging and deleting several items.
 - Visual frame rate of large graphs.
 - The Aero skin inside the Tauri window (checked in headless Edge with a mocked backend), including the graph view and frame rate.
