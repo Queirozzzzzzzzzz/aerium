@@ -4,6 +4,7 @@ import { App } from "./app/App";
 import { installHotkeys } from "./app/hotkeys";
 import { flushSettings, loadSettings, useSettings } from "./settings/settingsStore";
 import { watchTheme } from "./settings/theme";
+import { refuseStrayFileDrops } from "./shared/drag";
 import { flushAll } from "./shared/events";
 import { attempt } from "./shared/ui/overlayStore";
 import "./vault/metadata";
@@ -30,6 +31,7 @@ async function start() {
   watchVaultChanges();
   saveOnExit();
   installHotkeys();
+  refuseStrayFileDrops();
   createRoot(document.getElementById("root")!).render(<App />);
 
   const { reopenLastVault, recentVaults } = useSettings.getState();

@@ -1,4 +1,5 @@
 /** Every action of the app, listed once for the command palette, hotkeys and ribbon. */
+import { canExtract } from "../extract";
 import { toggleBookmark } from "../features/bookmarks";
 import { openDailyNote } from "../features/dailyNotes";
 import { insertText, toggleTaskList, toggleWrap } from "../editor/formatting";
@@ -6,11 +7,11 @@ import { addProperty } from "../editor/PropertiesPanel";
 import { activeEditor } from "../editor/setup";
 import { searchFor, useSearch } from "../search/searchStore";
 import { updateSettings, useSettings } from "../settings/settingsStore";
-import { dirname, isMarkdown } from "../shared/path";
+import { dirname, extname, isMarkdown } from "../shared/path";
 import { ipc } from "../shared/ipc";
-import { confirmAction, promptText } from "../shared/ui/overlayStore";
+import { attempt, confirmAction, promptText } from "../shared/ui/overlayStore";
 import { updateFile, useDocuments } from "../vault/documents";
-import { createCanvas, createFolder, createNote, deletePath, duplicateFile, renamePath, validateName } from "../vault/fileActions";
+import { createCanvas, createFolder, createNote, deletePath, duplicateFile, extractToText, renamePath, validateName } from "../vault/fileActions";
 import { useVault } from "../vault/vaultStore";
 import * as layout from "../workspace/layout";
 import { activeFile, change, openFile, openViewType, useWorkspace } from "../workspace/store";
@@ -106,6 +107,12 @@ export const COMMANDS: Command[] = [
   { id: "file-rename", name: "Rename current file", when: hasFile, run: renameActive },
   { id: "file-delete", name: "Delete current file", when: hasFile, run: deleteActive },
   { id: "file-copy", name: "Make a copy of current file", when: hasFile, run: async () => openFile(await duplicateFile(activeFile()!)) },
+  {
+    id: "file-extract",
+    name: "Extract text of current file to .txt",
+    when: () => canExtract(extname(activeFile() ?? "")),
+    run: () => attempt(() => extractToText(activeFile()!)),
+  },
   { id: "file-reveal", name: "Show current file in file manager", when: hasFile, run: () => ipc.reveal(activeFile()!) },
   { id: "bookmark", name: "Bookmark current file (toggle)", when: hasFile, run: () => toggleBookmark({ type: "file", value: activeFile()! }) },
   { id: "tab-new", name: "New tab", hotkey: "Mod+T", run: () => openViewType("empty", "tab") },

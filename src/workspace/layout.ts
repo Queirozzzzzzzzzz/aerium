@@ -2,7 +2,7 @@
 import type { EditorMode } from "../settings/settingsStore";
 import { movedPath } from "../shared/path";
 
-export type ViewType = "empty" | "markdown" | "canvas" | "graph" | "image" | "pdf" | "media" | "file";
+export type ViewType = "empty" | "markdown" | "canvas" | "graph" | "image" | "pdf" | "media" | "text" | "file";
 
 export interface ViewState {
   type: ViewType;

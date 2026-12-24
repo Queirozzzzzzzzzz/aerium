@@ -17,6 +17,7 @@ const VIEW_TYPES: Record<string, model.ViewType> = {
   canvas: "canvas",
   image: "image",
   pdf: "pdf",
+  text: "text",
   audio: "media",
   video: "media",
   other: "file",

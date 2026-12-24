@@ -1,8 +1,10 @@
 /** Read-only views for attachments. */
-import { ExternalLink, FileQuestion } from "lucide-react";
+import { ExternalLink, FileQuestion, FileType } from "lucide-react";
+import { canExtract } from "../../extract";
 import { assetUrl, ipc } from "../../shared/ipc";
 import { basename, extname } from "../../shared/path";
 import { attempt } from "../../shared/ui/overlayStore";
+import { extractToText } from "../../vault/fileActions";
 import { useVault } from "../../vault/vaultStore";
 import type { ViewProps } from "./types";
 
@@ -42,6 +44,11 @@ export function OtherFileView({ tab }: ViewProps) {
       <button className="btn" onClick={() => attempt(() => ipc.openExternally(path))}>
         <ExternalLink size={15} /> Open in default app
       </button>
+      {canExtract(extname(path)) && (
+        <button className="btn" onClick={() => attempt(() => extractToText(path))}>
+          <FileType size={15} /> Extract text to .txt
+        </button>
+      )}
     </div>
   );
 }

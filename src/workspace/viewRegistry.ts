@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { GraphView } from "../graph/GraphView";
 import { CanvasView } from "../canvas/CanvasView";
 import { MarkdownView } from "../editor/MarkdownView";
+import { TextView } from "../editor/TextView";
 import { displayName } from "../shared/path";
 import type { ViewState, ViewType } from "./layout";
 import { EmptyView } from "./views/EmptyView";
@@ -16,6 +17,7 @@ export const VIEWS: Record<ViewType, ComponentType<ViewProps>> = {
   image: ImageView,
   pdf: PdfView,
   media: MediaView,
+  text: TextView,
   file: OtherFileView,
 };
 

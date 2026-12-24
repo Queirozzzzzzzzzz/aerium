@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, Columns2, Ellipsis, Pin, PinOff, Plus, Rows2, X, XSquare } from "lucide-react";
 import { useState, type DragEvent, type MouseEvent } from "react";
-import { DRAG_PATH, DRAG_TAB } from "../shared/drag";
+import { DRAG_PATH, DRAG_TAB, getDragPaths } from "../shared/drag";
+import { useVault } from "../vault/vaultStore";
 import { showMenu, type MenuEntry } from "../shared/ui/overlayStore";
 import {
   activateTab, closeTab, closeTabs, moveTab, navigate, openView, splitGroup, togglePin,
@@ -46,11 +47,11 @@ export function TabBar({ group, actions }: { group: Group; actions?: React.React
     event.stopPropagation();
     setDropAt(null);
     const tabId = event.dataTransfer.getData(DRAG_TAB);
-    const path = event.dataTransfer.getData(DRAG_PATH);
+    const paths = getDragPaths(event.dataTransfer).filter((p) => !useVault.getState().files.get(p)?.isDir);
     if (tabId) change((l) => moveTab(l, tabId, group.id, index));
-    else if (path) {
+    else if (paths.length) {
       change((l) => ({ ...l, activeGroup: group.id }));
-      openFile(path, { target: "tab" });
+      for (const path of paths) openFile(path, { target: "tab" });
     }
   };
 

@@ -38,12 +38,13 @@ export function displayName(path: string): string {
   return ["md", "canvas"].includes(extname(path)) ? stem(path) : basename(path);
 }
 
-export type FileKind = "markdown" | "canvas" | "image" | "audio" | "video" | "pdf" | "other";
+export type FileKind = "markdown" | "canvas" | "image" | "audio" | "video" | "pdf" | "text" | "other";
 
 const KINDS: Record<string, FileKind> = {
   md: "markdown",
   canvas: "canvas",
   pdf: "pdf",
+  txt: "text",
   ...Object.fromEntries(["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "avif"].map((e) => [e, "image"])),
   ...Object.fromEntries(["mp3", "wav", "ogg", "m4a", "flac"].map((e) => [e, "audio"])),
   ...Object.fromEntries(["mp4", "webm", "ogv", "mov"].map((e) => [e, "video"])),
